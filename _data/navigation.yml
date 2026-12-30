@@ -1,7 +1,17 @@
 main:
+  - title: "Home"
+    url:
+
+  - title: "Publications"
+    url: publications/
+
+  - title: "Group"
+    url: research-group/
+
+  - title: "Teaching"
+    url: teaching/
 
   - title: "More"
-    right: true
     children:
       - title: "Service"
         url: service/
@@ -11,15 +21,3 @@ main:
         url: talks/
       - title: "Biography"
         url: biography/
-
-  - title: "Teaching"
-    url: teaching/
-
-  - title: "Group"
-    url: research-group/
-
-  - title: "Publications"
-    url: publications/
-
-  - title: "Home"
-    url:

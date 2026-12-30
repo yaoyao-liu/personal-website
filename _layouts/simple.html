@@ -1,14 +1,16 @@
+{% comment %} Error pages can be served at any depth, so their links start at the site root (see baseurl in _config.yml). {% endcomment %}
+{% assign root = "../" %}{% if page.error_code %}{% assign root = "/" | relative_url %}{% endif %}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
-    {% include head.html prefix="../" page_title=page.title %}
+    {% include head.html prefix=root page_title=page.title %}
   </head>
   <body>
 
-    {% include topnav.html prefix="../" %}
+    {% include topnav.html prefix=root %}
 
     <div class="wrapper">
-      <section class="simple-page" style="float: none; width: auto;">
+      <section role="main" class="simple-page" style="float: none; width: auto;">
 
       {{ content }}
 
@@ -21,6 +23,6 @@
       </section>
       {% include footer.html %}
     </div>
-    <script src="../assets/js/scale.fix.js"></script>
+    {% include back-to-top.html %}
   </body>
 </html>

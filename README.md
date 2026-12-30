@@ -22,12 +22,13 @@ Open <http://localhost:4000>. The generated HTML is written to `_site/`.
 
 1. **`_config.yml`** — name, position, affiliation, departments, e-mail, links (Google Scholar, DBLP, CV, GitHub, LinkedIn, Twitter, Bluesky), avatar, SEO fields and optional extras. Every option is commented in the file.
 2. **`index.md`** — the short introduction on the home page.
-3. **`_includes/news.md`** — news items. Entries inside `<div id="newsmore">` are hidden behind the "Show more" button.
-4. **`_includes/contact.md`** — mailing address, office and phone.
-5. **`_data/publications.yml`** and **`_data/preprints.yml`** — the publication list. Each entry supports `title`, `authors`, `conference_short` (the badge), `conference`, `year`, `pdf`, `code`, `page`, `data`, `bibtex`, `image`, `notes` and `others` (raw HTML). Publications are grouped by year; set `pub_archive_year` in `_config.yml` to collapse older years under one heading. Delete the entries in `preprints.yml` to hide the Preprints section.
+3. **`_includes/news.md`** — news items. Entries inside `<div id="newsmore" hidden>` are hidden behind the "Show more" button.
+4. **`_includes/contact.md`** — e-mail, office and phone.
+5. **`_data/publications.yml`** and **`_data/preprints.yml`** — the publication list. Each entry supports `title`, `authors`, `conference_short` (the badge), `conference`, `year`, `pdf`, `code`, `page`, `data`, `bibtex`, `image`, `notes` and `others` (raw HTML). `image`, `pdf` and `bibtex` accept paths relative to the site root (for example `assets/img/paper.webp`) or absolute URLs. Author lists longer than 20 names are folded automatically. Publications are grouped by year; set `pub_archive_year` in `_config.yml` to collapse older years under one heading. Delete the entries in `preprints.yml` to hide the Preprints section.
 6. **`teaching.md`, `group.md`, `service.md`/`_includes/service.md`, `talks.md`/`_includes/talks.md`, `awards.md`, `biography.md`** — replace the sample content.
-7. **`_data/navigation.yml`** — the menu. Items with `children` become drop-downs; `right: true` aligns an item to the right edge.
-8. **Images** — put your photo somewhere public and set `avatar` in `_config.yml` (an absolute URL makes it appear in social-media previews). Replace `assets/img/logo.svg` (top-bar logo), `favicon.ico`, and the icon set in `assets/favicon/`.
+7. **`_data/navigation.yml`** — the menu. Items appear in the order listed; items with `children` become drop-downs.
+8. **Images** — put your photo, paper teasers and people photos in `assets/img/`, and set `avatar` in `_config.yml` to your photo's path (or use an absolute URL). Replace `assets/img/logo.svg` (top-bar logo), `assets/img/group-icon.svg`, `favicon.ico`, and the icon set in `assets/favicon/`.
+9. **`description`** — each page's front matter has its own description for search engines; replace the sample text.
 
 Delete any page you do not need (for example `awards.md`) and remove it from `_data/navigation.yml`.
 
@@ -39,11 +40,15 @@ Delete any page you do not need (for example `awards.md`) and remove it from `_d
 | `default`  | all other content pages         | Hero + content                                      |
 | `simple`   | `403.md`, `404.md`              | Content only, no hero                               |
 
-The layouts share `_includes/head.html`, `topnav.html`, `hero.html`, `navigation.html`, `page-end.html` and `footer.html`. Links inside the site are relative (`./` on the home page, `../` on sub-pages), so the site can be hosted at a sub-path such as `https://www.example.edu/~yourname/` without a `baseurl`.
+The layouts share `_includes/head.html`, `topnav.html`, `hero.html`, `navigation.html`, `page-end.html` and `footer.html`. Links inside the site are relative (`./` on the home page, `../` on sub-pages), so the site can be hosted at a sub-path such as `https://www.example.edu/~yourname/` without a `baseurl`. The exception is the 403/404 pages, which can be shown at any URL depth: set `baseurl` in `_config.yml` if you use a sub-path.
 
 ### Styling
 
-Colours, fonts and spacing are defined in `_sass/minimal-light.scss` (general), `assets/css/nav.css` (top bar) and `assets/css/pub.css` (publication list). The design tokens at the bottom of `minimal-light.scss` (`--navy`, `--orange`, ...) are the quickest place to change the colour scheme.
+Styles live in `assets/css/`: `main.css` (general), `navigation.css` (top bar), `publications.css` (publication list) and `fonts.css` (self-hosted web fonts). Jekyll bundles them into a single `site.css`, so edit the individual files. The design tokens in `main.css` (`--navy`, `--orange`, ...) are the quickest place to change the colour scheme.
+
+Icons are inline SVG masks at the end of `main.css`; no icon font is loaded. Only the icons defined there are available, and new ones can be added as another `--icon` rule. The menu, "Show more" button, back-to-top button and other interactions are in `assets/js/site.js`.
+
+CSS and JS links carry a version string that changes with the files (`_plugins/asset_version.rb`), so visitors never see a stale copy. Where custom plugins are disabled, such as the default GitHub Pages build, the build time is used instead.
 
 ### Deploying
 

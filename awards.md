@@ -2,6 +2,7 @@
 layout: default
 title: Awards
 permalink: /awards/
+description: Selected honors and awards received by Your Name.
 ---
 
 <h1 id="awards" style="height:0;margin:0;padding:0;line-height:0;overflow:hidden;"></h1>

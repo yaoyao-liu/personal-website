@@ -1,16 +1,20 @@
 <h2 id="publications" class="pub-section-title">Publications{% if site.google_scholar or site.dblp %} <span class="pub-ext-links">{% if site.google_scholar %}<a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}{% if site.dblp %}<a href="{{ site.dblp }}" target="_blank" rel="noopener">DBLP</a>{% endif %}</span>{% endif %}</h2>
 
-<div class="publications">
-
 {% if site.data.preprints.main and site.data.preprints.main.size > 0 %}
-<h2 class="year">Preprints</h2>
+<h3 class="pub-subsection" style="margin: 30px 0px -30px;">Preprints</h3>
 
+<div class="publications">
 <ol class="bibliography">
 {% for link in site.data.preprints.main %}
 {% include publication-item.html link=link %}
 {% endfor %}
 </ol>
+</div>
+
+<h3 class="pub-subsection" style="margin: 35px 0px -30px;">Publications</h3>
 {% endif %}
+
+<div class="publications">
 
 {% assign cutoff = site.pub_archive_year | default: 0 | plus: 0 %}
 {% assign publications_by_year = site.data.publications.main | group_by: "year" | sort: "name" | reverse %}

@@ -1,0 +1,8 @@
+---
+# Bundle: Jekyll joins the stylesheets below into this one file (assets/css/site.css),
+# so each page loads one single CSS file. Edit the individual files, not this one.
+---
+{% include_relative fonts.css %}
+{% include_relative main.css %}
+{% include_relative publications.css %}
+{% include_relative navigation.css %}

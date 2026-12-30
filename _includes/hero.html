@@ -1,11 +1,11 @@
 {% comment %} Name, position, affiliation and link pills shown at the top of every page. {% endcomment %}
 {% assign p = include.prefix | default: "./" %}
 {% assign avatar = site.avatar %}
-{% unless avatar contains "://" or avatar == "" %}{% assign avatar = p | append: avatar %}{% endunless %}
+{% if avatar %}{% unless avatar contains "://" %}{% assign avatar = p | append: avatar %}{% endunless %}{% endif %}
 <header class="hero">
 
   {% if site.avatar %}
-  <a class="image avatar"><img src="{{ avatar }}" alt="{{ site.title }}" /></a>
+  <a class="image avatar"><img src="{{ avatar }}" alt="Portrait of {{ site.title }}" /></a>
   {% endif %}
 
   <div class="hero-text">
@@ -14,16 +14,22 @@
 
     {% if site.position %}<div class="hero-position">{{ site.position }}</div>{% endif %}
 
-    <p class="hero-affil">
-      {% if site.departments %}<span class="hero-affil-depts">{% for d in site.departments %}<a href="{{ d.link }}" rel="noopener">{{ d.name }}</a>{% if d.note %} ({{ d.note }}){% endif %}<br>
-      {% endfor %}</span>{% endif %}
-      {% if site.affiliation %}<a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a>{% endif %}
-    </p>
+    {% if site.affiliation %}<div class="hero-univ"><a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a></div>{% endif %}
+
+    {% if site.departments %}
+    {% comment %} Units without a note share the first line; units with a note get their own line and a small tag. {% endcomment %}
+    {% assign primary = site.departments | where_exp: "d", "d.note == nil" %}
+    <div class="hero-affil hero-affil-depts">
+      {% if primary.size > 0 %}<div class="hero-affil-primary">{% for d in primary %}<a href="{{ d.link }}" rel="noopener">{{ d.name }}</a>{% unless forloop.last %} <span class="hero-affil-sep"> · </span> {% endunless %}{% endfor %}</div>{% endif %}
+      {% for d in site.departments %}{% if d.note %}<div><a href="{{ d.link }}" rel="noopener">{{ d.name }}</a> <span class="hero-affil-tag">{{ d.note }}</span></div>
+      {% endif %}{% endfor %}
+    </div>
+    {% endif %}
 
     <div class="hero-links{% if site.link_type == 'icon' %} icon-only{% endif %}">
-      {% if site.email %}{% assign hero_mail = site.email | replace: ' (at) ', '@' | replace: '(at)', '@' | replace: ' [at] ', '@' | strip %}<a class="hero-pill" href="mailto:{{ hero_mail }}" title="{{ hero_mail }}"><i class="fa-solid fa-envelope"></i><span>Email</span></a>{% endif %}
+      {% if site.email %}{% assign hero_mail = site.email | replace: ' (at) ', '@' | replace: '(at)', '@' | replace: ' [at] ', '@' | strip %}<a class="hero-pill hero-pill-tip" href="mailto:{{ hero_mail }}" data-tip="{{ hero_mail }}" aria-label="Email: {{ hero_mail }}"><i class="fa-solid fa-envelope"></i><span>Email</span></a>{% endif %}
       {% if site.google_scholar %}<a class="hero-pill" href="{{ site.google_scholar }}" title="Google Scholar"><i class="ai ai-google-scholar"></i><span>Google Scholar</span></a>{% endif %}
-      {% if site.cv_link %}<a class="hero-pill hero-pill-extra" href="{{ site.cv_link }}" title="CV"><i class="ai ai-cv"></i><span>CV</span></a>{% endif %}
+      {% if site.cv_link %}<a class="hero-pill hero-pill-extra" href="{{ site.cv_link }}" title="CV"><span>CV</span></a>{% endif %}
       {% if site.github_link %}<a class="hero-pill hero-pill-extra" href="{{ site.github_link }}" title="GitHub"><i class="fab fa-github"></i><span>GitHub</span></a>{% endif %}
       {% if site.linkedin %}<a class="hero-pill hero-pill-extra" href="{{ site.linkedin }}" title="LinkedIn"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>{% endif %}
       {% if site.twitter %}<a class="hero-pill hero-pill-extra" href="{{ site.twitter }}" title="Twitter"><i class="fab fa-x-twitter"></i><span>Twitter</span></a>{% endif %}

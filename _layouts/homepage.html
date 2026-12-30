@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
-    {% include head.html prefix="./" %}
+    {% include head.html prefix="./" home=true %}
   </head>
   <body>
 
@@ -9,7 +9,7 @@
 
     <div class="wrapper single-col">
       {% include hero.html prefix="./" %}
-      <section>
+      <section role="main">
 
       {{ content }}
 
@@ -20,6 +20,6 @@
       </section>
       {% include footer.html %}
     </div>
-    <script src="./assets/js/scale.fix.js"></script>
+    {% include back-to-top.html %}
   </body>
 </html>

@@ -1,22 +1,27 @@
 {% comment %} One entry of the publication list. include.link = an item from _data/publications.yml or _data/preprints.yml {% endcomment %}
 {% assign link = include.link %}
+{% assign p = include.prefix | default: "../" %}
+{% comment %} Relative "image", "pdf" and "bibtex" paths start at the site root. {% endcomment %}
+{% assign image = link.image %}{% if image %}{% unless image contains "://" %}{% assign image = image | remove_first: "./" %}{% assign image = p | append: image %}{% endunless %}{% endif %}
+{% assign pdf = link.pdf %}{% if pdf %}{% unless pdf contains "://" %}{% assign pdf = pdf | remove_first: "./" %}{% assign pdf = p | append: pdf %}{% endunless %}{% endif %}
+{% assign bibtex = link.bibtex %}{% if bibtex %}{% unless bibtex contains "://" %}{% assign bibtex = bibtex | remove_first: "./" %}{% assign bibtex = p | append: bibtex %}{% endunless %}{% endif %}
 <li>
 <div class="pub-row">
   <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-    <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" alt="">
+    {% if image %}<img src="{{ image }}" class="teaser img-fluid z-depth-1" alt="Paper teaser figure" loading="lazy">{% endif %}
     {% if link.conference_short %}<abbr class="badge" data-venue="{{ link.conference_short }}">{{ link.conference_short }}</abbr>{% endif %}
   </div>
   <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-      <div class="title"><a href="{{ link.pdf }}">{{ link.title }}</a></div>
-      <div class="author">{{ link.authors }}</div>
+      <div class="title">{% if pdf %}<a href="{{ pdf }}">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
+      <div class="author">{% include authors.html authors=link.authors %}</div>
       {% if link.conference %}<div class="periodical"><em>{{ link.conference }}</em></div>{% endif %}
     <div class="links">
-      {% if link.pdf %}<a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">PDF</a>{% endif %}
+      {% if pdf %}<a href="{{ pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">PDF</a>{% endif %}
       {% if link.code %}<a href="{{ link.code }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">Code</a>{% endif %}
       {% if link.page %}<a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">Project Page</a>{% endif %}
       {% if link.data %}<a href="{{ link.data }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">Dataset</a>{% endif %}
-      {% if link.bibtex %}<a href="{{ link.bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">BibTeX</a>{% endif %}
-      {% if link.notes %}<strong> <i style="color:#e74d3c; font-weight:600">{{ link.notes }}</i></strong>{% endif %}
+      {% if bibtex %}<a href="{{ bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener" style="font-size:12px;">BibTeX</a>{% endif %}
+      {% if link.notes %}<strong> <i style="color:var(--red); font-weight:600">{{ link.notes }}</i></strong>{% endif %}
       {% if link.others %}{{ link.others }}{% endif %}
     </div>
   </div>

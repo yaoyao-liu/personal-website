@@ -11,7 +11,7 @@
 
 {% if include.home %}
 {% if site.footnote %}
-<div style="font: 12px/1.4 'Source Sans 3', sans-serif; color: #888; margin-top: 8px;">
+<div style="font: 12px/1.4 'Source Sans 3', sans-serif; color: var(--text-muted); margin-top: 8px;">
   {% if site.footnote_link %}<a href="{{ site.footnote_link }}" rel="noopener">{{ site.footnote }}</a>{% else %}{{ site.footnote }}{% endif %}
 </div>
 {% endif %}

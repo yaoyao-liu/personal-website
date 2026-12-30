@@ -10,7 +10,7 @@ affiliation_logo: assets/img/logo.svg   # logo in the top bar (white artwork wor
 email: your.name (at) example.edu
 
 # Departments / units listed under your position on every page.
-# "note" is appended in parentheses, e.g. "(affiliate)". Delete the list to hide it.
+# Units without a "note" share one line; a "note" (e.g. affiliate) is shown as a small tag. Delete the list to hide it.
 departments:
   - name: Department of Computer Science
     link: https://cs.example.edu/
@@ -23,6 +23,8 @@ departments:
 # ------------------------------------------------------------------
 keywords: your name, research, your university
 canonical: https://www.example.edu/~yourname   # site root, no trailing slash
+# baseurl: /~yourname        # only needed if the site lives at a sub-path; used by the 403/404 pages
+# knows_about: [Machine Learning, Computer Vision]   # research topics for search engines (schema.org)
 description: Your Name is an assistant professor at Your University working on machine learning and computer vision.
 
 # ------------------------------------------------------------------
@@ -47,7 +49,7 @@ dblp: https://dblp.org/pid/00/0000.html
 # Images
 # ------------------------------------------------------------------
 # A path relative to the site root, or an absolute https URL.
-# Use an absolute URL if you want the photo to appear in social-media previews.
+# Use a JPG or PNG if you want the photo to appear in social-media previews.
 avatar: assets/img/placeholder.svg
 
 # ------------------------------------------------------------------
@@ -79,3 +81,9 @@ exclude:
   - README.md
   - LICENSE
   - vendor
+  - html_source_file
+  # These four are bundled into assets/css/site.css, so the separate copies are not published.
+  - assets/css/fonts.css
+  - assets/css/main.css
+  - assets/css/publications.css
+  - assets/css/navigation.css

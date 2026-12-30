@@ -8,4 +8,4 @@ main:
     year: 2026
     pdf: https://arxiv.org/abs/0000.00000
     code: https://github.com/username/preprint
-    image: ../assets/img/pub-placeholder.svg
+    image: assets/img/pub-placeholder.svg

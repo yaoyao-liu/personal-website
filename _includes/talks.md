@@ -2,14 +2,14 @@
 
 <h2 class="page-title">Invited Talks</h2>
 
-<h4 class="talk-title">Title of Your Most Recent Talk <a class="slides" href="https://example.org/slides.pdf" target="_blank" rel="noopener">Slides</a></h4>
+<h3 class="talk-title">Title of Your Most Recent Talk <a class="slides" href="https://example.org/slides.pdf" target="_blank" rel="noopener">Slides</a></h3>
 
 <ul class="sub-list">
   <li><a href="https://example.org/"><autocolor>Example Workshop at Conference X, June 2026.</autocolor></a></li>
   <li><a href="https://example.org/"><autocolor>Department Seminar, Example University, March 2026.</autocolor></a></li>
 </ul>
 
-<h4 class="talk-title">Title of an Earlier Talk</h4>
+<h3 class="talk-title">Title of an Earlier Talk</h3>
 
 <ul class="sub-list">
   <li><a href="https://example.org/"><autocolor>Research Group Seminar, Another University, October 2025.</autocolor></a></li>

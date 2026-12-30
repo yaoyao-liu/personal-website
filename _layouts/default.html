@@ -9,7 +9,7 @@
 
     <div class="wrapper single-col">
       {% include hero.html prefix="../" %}
-      <section>
+      <section role="main">
 
       {{ content }}
 
@@ -22,6 +22,6 @@
       </section>
       {% include footer.html %}
     </div>
-    <script src="../assets/js/scale.fix.js"></script>
+    {% include back-to-top.html %}
   </body>
 </html>

@@ -1,6 +1,9 @@
 # Publications shown on /publications/, grouped by year (newest first).
 # Fields: title, authors, conference_short (badge), conference, year, pdf, code, page, data, bibtex, image, notes, others
-# Use absolute URLs for images and files so that they work on every page.
+# image, pdf and bibtex accept a path relative to the site root (e.g. assets/img/paper.webp) or an absolute URL.
+# Author lists longer than 20 names are folded automatically.
+# Live GitHub star count (needs "live_stats: true" in publications.md):
+#   others: '<strong><i id="stars_one"></i> GitHub Stars</strong><script>githubStars("username/repo", function(n) { document.getElementById("stars_one").textContent = n; });</script>'
 main:
 
   - title: "Paper Title One: A Descriptive Subtitle"
@@ -12,7 +15,7 @@ main:
     code: https://github.com/username/paper-one
     page: https://example.org/paper-one/
     bibtex: https://example.org/paper-one.bib
-    image: ../assets/img/pub-placeholder.svg
+    image: assets/img/pub-placeholder.svg
     notes: Oral
 
   - title: "Paper Title Two"
@@ -22,7 +25,7 @@ main:
     year: 2025
     pdf: https://example.org/paper-two.pdf
     bibtex: https://example.org/paper-two.bib
-    image: ../assets/img/pub-placeholder.svg
+    image: assets/img/pub-placeholder.svg
 
   - title: "Paper Title Three"
     authors: First Author, Second Author, <strong>Your Name</strong>
@@ -31,8 +34,8 @@ main:
     year: 2024
     pdf: https://example.org/paper-three.pdf
     code: https://github.com/username/paper-three
-    image: ../assets/img/pub-placeholder.svg
-    others: '<br><a href="https://example.org/" target="_blank" rel="noopener"><strong><i style="color:#e74d3c; font-weight:600">Media Coverage</i></strong></a>'
+    image: assets/img/pub-placeholder.svg
+    others: '<br><a href="https://example.org/" target="_blank" rel="noopener"><strong><i style="color:var(--red); font-weight:600">Media Coverage</i></strong></a>'
 
   - title: "Paper Title Four"
     authors: <strong>Your Name</strong>, Second Author
@@ -40,7 +43,7 @@ main:
     conference: International Conference on Learning Representations <strong>(ICLR)</strong>, 2022.
     year: 2022
     pdf: https://example.org/paper-four.pdf
-    image: ../assets/img/pub-placeholder.svg
+    image: assets/img/pub-placeholder.svg
 
   - title: "Paper Title Five"
     authors: First Author, <strong>Your Name</strong>
@@ -48,4 +51,4 @@ main:
     conference: European Conference on Computer Vision <strong>(ECCV)</strong>, 2020.
     year: 2020
     pdf: https://example.org/paper-five.pdf
-    image: ../assets/img/pub-placeholder.svg
+    image: assets/img/pub-placeholder.svg

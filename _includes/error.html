@@ -1,0 +1,14 @@
+<div style="max-width:700px;margin:80px auto 100px;text-align:center;">
+  <div style="font-size:5rem;font-weight:700;line-height:1;margin-bottom:10px;">{{ page.error_code }}</div>
+{% if page.error_code == 403 %}
+  <h1 style="margin-bottom:18px;">Access Forbidden</h1>
+  <p style="font-size:1.1rem;color:#666;line-height:1.8;margin-bottom:32px;">Sorry, you do not have permission to access this page.</p>
+{% else %}
+  <h1 style="margin-bottom:18px;">Page Not Found</h1>
+  <p style="font-size:1.1rem;color:#666;line-height:1.8;margin-bottom:32px;">Sorry, the page you're looking for doesn't exist.<br>It may have been moved, renamed, or the URL might be incorrect.</p>
+{% endif %}
+  <p style="margin-bottom:40px;">
+    <a href="{{ '/' | relative_url }}" style="display:inline-block;padding:10px 18px;border-radius:6px;text-decoration:none;border:1px solid currentColor;font-weight:500;">Go to homepage</a>
+  </p>
+  <hr style="max-width:120px;margin:40px auto;opacity:.25;">
+</div>

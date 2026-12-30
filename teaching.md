@@ -2,6 +2,7 @@
 layout: default
 title: Teaching
 permalink: /teaching/
+description: Courses taught by Your Name at Your University.
 ---
 
 <h1 id="teaching" style="height:0;margin:0;padding:0;line-height:0;overflow:hidden;"></h1>
