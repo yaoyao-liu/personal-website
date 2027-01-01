@@ -1,6 +1,6 @@
 # yaoyaoliu.web.illinois.edu
 
-[![LICENSE](https://img.shields.io/github/license/yaoyao-liu/homepage?style=flat-square&logo=creative-commons&color=EF9421)](https://github.com/yaoyao-liu/homepage/blob/main/LICENSE)
+[![LICENSE](https://img.shields.io/github/license/yaoyao-liu/homepage?style=flat-square&logo=creative-commons&color=EF9421)](https://github.com/yaoyao-liu/personal-website/blob/main/LICENSE)
 
 This is the latest version of [my personal website](https://yaoyaoliu.web.illinois.edu/)'s source code. Feel free to use and share.
 <br />
@@ -56,7 +56,7 @@ The site is plain static HTML. It works on GitHub Pages (push the repository and
 
 ## Using the HTML version
 
-The compiled HTML files are available in the [`html_source_file`](https://github.com/yaoyao-liu/homepage/tree/main/html_source_file) folder. If you don't like Jekyll, you may directly edit and use the HTML version.
+The compiled HTML files are available in the [`html_source_file`](https://github.com/yaoyao-liu/personal-website/tree/main/html_source_file) folder. If you don't like Jekyll, you may directly edit and use the HTML version.
 
 ## Acknowledgements
 
